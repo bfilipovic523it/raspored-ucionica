@@ -116,6 +116,10 @@ class UvozRasporedaTestiranja extends UvozRasporeda
         }
         array_push($this->greske, ...$greskeRedova);
 
+        if (! $this->greske) {
+            $this->proveriDuplikate(array_values($termini));
+        }
+
         return [
             'termini' => $this->greske ? [] : array_values($termini),
             'greske' => $this->greske,

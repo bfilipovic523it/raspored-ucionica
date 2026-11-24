@@ -13,7 +13,7 @@
 
     @if (session('upozorenja'))
         <div class="alert alert-warning">
-            <strong>Upozorenje:</strong> broj uvezenih termina koji se preklapaju sa već postojećim terminima: {{ count(session('upozorenja')) }}.
+            <strong>Upozorenje:</strong> broj uvezenih termina koji se preklapaju sa već postojećim terminima: {{ session('broj_upozorenja') }}.
             <ul class="mb-0 mt-2" style="max-height: 300px; overflow-y: auto;">
                 @foreach (session('upozorenja') as $upozorenje)
                     <li>{{ $upozorenje }}</li>

@@ -58,6 +58,48 @@ abstract class UvozRasporeda
         }
     }
 
+    protected function proveriDuplikate(array $termini): void
+    {
+        if (! $termini) {
+            return;
+        }
+
+        $datumi = array_column($termini, 'datum');
+
+        $postojeci = Termin::with('raspored')
+            ->whereBetween('datum', [min($datumi), max($datumi)])
+            ->whereIn('status', ['ceka', 'potvrdjen'])
+            ->get(['ucionica_id', 'datum', 'vreme_pocetka', 'vreme_kraja', 'naziv', 'raspored_id'])
+            ->keyBy(fn ($termin) => $this->kljucTermina([
+                'ucionica_id' => $termin->ucionica_id,
+                'datum' => $termin->datum->format('Y-m-d'),
+                'vreme_pocetka' => substr($termin->vreme_pocetka, 0, 5),
+                'vreme_kraja' => substr($termin->vreme_kraja, 0, 5),
+                'naziv' => $termin->naziv,
+            ]));
+
+        $duplikati = array_filter($termini, fn ($termin) => isset($postojeci[$this->kljucTermina($termin)]));
+
+        if (! $duplikati) {
+            return;
+        }
+
+        $uvozi = collect($duplikati)
+            ->map(fn ($termin) => $postojeci[$this->kljucTermina($termin)]->raspored?->naziv)
+            ->filter()
+            ->unique()
+            ->map(fn ($naziv) => "„{$naziv}“")
+            ->implode(', ');
+
+        $this->greske[] = count($duplikati) . ' termina iz fajla već postoji u bazi (isti predmet, učionica, datum i vreme).'
+            . ($uvozi ? " Verovatno je ovaj raspored već uvezen kao $uvozi." : '');
+
+        foreach (array_slice($duplikati, 0, 5) as $termin) {
+            $this->greske[] = 'Već postoji: ' . date('d.m.Y.', strtotime($termin['datum'])) . ' '
+                . $termin['vreme_pocetka'] . '–' . $termin['vreme_kraja'] . ' „' . $termin['naziv'] . '“';
+        }
+    }
+
     protected function kljucTermina(array $termin): string
     {
         return implode('|', [

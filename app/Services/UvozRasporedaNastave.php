@@ -15,6 +15,10 @@ class UvozRasporedaNastave extends UvozRasporeda
         $datumiPoDanu = $this->procitajDane($putanjaDana);
         $termini = $this->procitajRaspored($putanjaRasporeda, $datumiPoDanu);
 
+        if (! $this->greske) {
+            $this->proveriDuplikate($termini);
+        }
+
         return [
             'termini' => $this->greske ? [] : $termini,
             'greske' => $this->greske,

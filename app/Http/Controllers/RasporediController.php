@@ -58,7 +58,7 @@ class RasporediController extends Controller
             : $uvozTestiranja->pripremi($request->file('fajl_raspored')->getRealPath());
 
         if ($priprema['greske']) {
-            return back()->withInput()->with('greske_uvoza', $priprema['greske']);
+            return back()->withInput()->with('greske_uvoza', $this->skrati($priprema['greske']));
         }
 
         $termini = $priprema['termini'];
@@ -86,9 +86,24 @@ class RasporediController extends Controller
             throw $e;
         }
 
+        $preklapanja = $uvoz->preklapanja($raspored);
+
         return redirect()->route('rasporedi.index')
             ->with('poruka', 'Raspored „' . $raspored->naziv . '" je uvezen: ' . count($termini) . ' termina.')
-            ->with('upozorenja', $uvoz->preklapanja($raspored));
+            ->with('upozorenja', $this->skrati($preklapanja))
+            ->with('broj_upozorenja', count($preklapanja));
+    }
+
+    private function skrati(array $spisak, int $najvise = 100): array
+    {
+        if (count($spisak) <= $najvise) {
+            return $spisak;
+        }
+
+        return [
+            ...array_slice($spisak, 0, $najvise),
+            '... i još ' . (count($spisak) - $najvise) . ' (prikazano je prvih ' . $najvise . ').',
+        ];
     }
 
     public function destroy(Raspored $raspored)

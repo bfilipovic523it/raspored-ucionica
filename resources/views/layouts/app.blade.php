@@ -21,6 +21,7 @@
 
                     @if (auth()->user()->jeAdmin())
                         <a class="nav-link text-white" href="{{ route('rasporedi.index') }}">Rasporedi</a>
+                        <a class="nav-link text-white" href="{{ route('admin.user.index') }}">Korisnici</a>
                     @endif
                 </div>
 

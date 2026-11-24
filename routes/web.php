@@ -6,6 +6,7 @@ use App\Http\Controllers\PrijavaController;
 use App\Http\Controllers\RasporedNastavnikaController;
 use App\Http\Controllers\RasporedUcioniceController;
 use App\Http\Controllers\RasporediController;
+use App\Http\Controllers\Admin\UserController as AdminUserController;
 
 
 
@@ -35,6 +36,10 @@ Route::middleware(['auth', 'admin'])->group(function () {
     Route::resource('rasporedi', RasporediController::class)
         ->only(['index', 'create', 'store', 'destroy'])
         ->parameters(['rasporedi' => 'raspored']);
+
+    Route::prefix('admin')->name('admin.')->group(function () {
+        Route::resource('user', AdminUserController::class);
+    });
 });
 
 Route::get('/login', [PrijavaController::class, 'forma'])->name('login');

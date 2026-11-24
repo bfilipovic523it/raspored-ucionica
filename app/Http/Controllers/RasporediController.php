@@ -22,9 +22,13 @@ class RasporediController extends Controller
         return view('rasporedi.index', ['rasporedi' => $rasporedi]);
     }
 
-    public function create()
+    public function create(Request $request)
     {
-        return view('rasporedi.create');
+        $tip = in_array($request->query('tip'), ['nastava', 'testiranje'], true)
+            ? $request->query('tip')
+            : null;
+
+        return view('rasporedi.create', ['tip' => $tip]);
     }
 
     public function store(Request $request, UvozRasporedaNastave $uvozNastave, UvozRasporedaTestiranja $uvozTestiranja)

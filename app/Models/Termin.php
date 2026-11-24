@@ -5,10 +5,18 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 class Termin extends Model
 {
     use HasFactory;
+
+    protected static function booted(): void
+    {
+        static::created(function (Termin $termin) {
+            $termin->nastavnici()->syncWithoutDetaching([$termin->user_id]);
+        });
+    }
 
     /**
      * The attributes that are mass assignable.
@@ -60,6 +68,18 @@ class Termin extends Model
     public function raspored(): BelongsTo
     {
         return $this->belongsTo(Raspored::class);
+    }
+
+    public function nastavnici(): BelongsToMany
+    {
+        return $this->belongsToMany(User::class);
+    }
+
+    public function scopeNastavnika($upit, int $nastavnikId)
+    {
+        return $upit->whereHas('nastavnici', function ($q) use ($nastavnikId) {
+            $q->where('users.id', $nastavnikId);
+        });
     }
 
     public function createdBy(): BelongsTo

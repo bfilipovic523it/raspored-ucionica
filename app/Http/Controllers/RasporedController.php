@@ -36,7 +36,7 @@ class RasporedController extends Controller
 
         $termini = Termin::where('datum', $podaci['datum'])
             ->vidljiviZa($request->user())
-            ->with('user')
+            ->with('nastavnici')
             ->orderBy('vreme_pocetka')
             ->get();
 

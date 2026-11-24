@@ -30,9 +30,9 @@ class RasporedNastavnikaController extends Controller
         ]);
 
         $termini = Termin::where('datum', $podaci['datum'])
-            ->where('user_id', $podaci['nastavnik_id'])
+            ->nastavnika((int) $podaci['nastavnik_id'])
             ->vidljiviZa($request->user())
-            ->with('user')
+            ->with('nastavnici')
             ->orderBy('vreme_pocetka')
             ->get();
 
@@ -60,10 +60,10 @@ class RasporedNastavnikaController extends Controller
         $ponedeljak = Carbon::parse($podaci['datum'])->startOfWeek(Carbon::MONDAY);
         $nedelja = $ponedeljak->copy()->addDays(6);
 
-        $termini = Termin::where('user_id', $podaci['nastavnik_id'])
+        $termini = Termin::nastavnika((int) $podaci['nastavnik_id'])
             ->whereBetween('datum', [$ponedeljak->toDateString(), $nedelja->toDateString()])
             ->vidljiviZa($request->user())
-            ->with('user')
+            ->with('nastavnici')
             ->orderBy('datum')
             ->orderBy('vreme_pocetka')
             ->get();

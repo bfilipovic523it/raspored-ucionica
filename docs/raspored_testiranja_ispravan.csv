@@ -1,0 +1,112 @@
+﻿Predmet,Profesor,Učionice,Vreme,Dan,Datum
+"Osnovi programiranja","Bogdan Mirković","Raf 7 (u), Rg7 (u)","09:00-12:00,12:30-15:30",Subota,14.11.2026.
+"Internet stvari","Nemanja Radosavljević","Raf 2 (u)",09:00-17:00,Subota,14.11.2026.
+"Verovatnoća i statistika","Nevena Marić","Rg 1 (u), Rg 2 (u), Rg 4 (u)","09:00-11:00,11:30-13:30",Subota,14.11.2026.
+"Razvoj softvera","Bojana Dimić-Surla",Nordeus,09:00-18:00,Subota,14.11.2026.
+"Dizajn i informacione tehnologije","Petar Prvulović","Raf 1 (u)",09:00-12:00,Subota,14.11.2026.
+"Kombinatorika i teorija grafova","Vuk Vujović","Raf 6 (a), Raf 20 (a), Raf 21 (a)","09:00-11:00,11:30-13:30",Subota,14.11.2026.
+"Poetike digitalne umetnosti","Maja Stanković","Raf 16 (MD)",09:00-11:00,Subota,14.11.2026.
+"Digitalna slika","Nikola Spasić","Raf 14 (MD)",10:00-13:00,Subota,14.11.2026.
+"Osnovi oblikovanja","Nenad Malesević","Raf 15 (MD)",10:00-11:30,Subota,14.11.2026.
+"Osnovi elektronike","Lazar Karbunar","Raf 3 (u), Raf 4 (u), Raf 5 (u)","09:00-10:30,11:00-12:30,13:00-14:30",Subota,14.11.2026.
+"Engleski 1","Bojana Ćuk-Vujošević","Raf 11 (a), Raf 20 (a), Raf 21 (a)","09:00-09:30,10:00-10:30,11:00-11:30",Nedelja,15.11.2026.
+"Engleski 1","Bojana Ćuk-Vujošević","Raf 10 (a)",11:00-11:30,Nedelja,15.11.2026.
+"Dizajn i razvoj softvera","Željko Gavrić","Raf 7 (u)",10:00-10:45,Nedelja,15.11.2026.
+"Inteligentni sistemi","Jelena Vasiljević","Raf 1 (u), Raf 4 (u), Raf 5 (u)","09:00-11:00,11:30-13:30",Nedelja,15.11.2026.
+"Muzička produkcija 2","Anđela Milić","Muzicki studio",09:00-11:00,Nedelja,15.11.2026.
+"Engleski 3","Siniša Karalić","Raf 21 (a)",13:30-14:30,Nedelja,15.11.2026.
+"Upravljanje projektima","Dušan Vujošević","Raf 2 (u), Raf 3 (u)",09:00-19:00,Nedelja,15.11.2026.
+"Engleski 1","Siniša Karalić","Raf 20 (a), Raf 21 (a)",12:00-13:00,Nedelja,15.11.2026.
+"Testiranje bezbednosti sotvera (Bezbednost informacija)","Miroslava Raspopović","Raf 6 (a)",09:00-12:00,Nedelja,15.11.2026.
+"C# programiranje","Željko Gavrić","Raf 4 (u)",11:30-13:00,Nedelja,15.11.2026.
+"Signali i sistemi","Đorđe Babić","Raf 3 (u), Raf 4 (u), Raf 5 (u)","09:00-11:00,11:30-13:30",Ponedeljak,16.11.2026.
+"Sistemsko programiranje","Petar Prvulović","Raf 7 (u), Rg7 (u)",13:00-16:00,Ponedeljak,16.11.2026.
+"Osnovi testiranja softvera","Miroslava Raspopović","Raf 7 (u), Rg7 (u)",09:00-12:00,Ponedeljak,16.11.2026.
+"Diskretne strukture (Diskretna matematika)","Vuk Vujović","Raf 11 (a), Raf 20 (a), Raf 21 (a)","14:00-16:00,16:30-18:30",Ponedeljak,16.11.2026.
+"Diskretne strukture (Diskretna matematika)","Mladen Zekić","Raf 6 (a), Raf 11 (a), Raf 20 (a), Raf 21 (a)","09:00-11:00,11:30-13:30",Ponedeljak,16.11.2026.
+"Paralelni algoritmi (Paralelni sistemi)","Goran Rakočević","Raf 1 (u)",09:00-14:00,Ponedeljak,16.11.2026.
+"Skladišta podataka","Snežana Popović","Raf 6 (a), Raf 9 (a), Raf 10 (a)",15:00-16:00,Ponedeljak,16.11.2026.
+"Mikroservisne aplikacije","Bojana Dimić-Surla","Raf 2 (u)",09:00-12:00,Ponedeljak,16.11.2026.
+"Socijalno inženjerstvo","Tatjana Sibalija","Raf 9 (a), Raf 10 (a)",09:00-11:00,Ponedeljak,16.11.2026.
+"Informacioni sistemi","Bogdan Mirković","Raf 5 (u)",13:00-16:00,Ponedeljak,16.11.2026.
+"Razvoj računarskih igara","Miloš Radenković","Raf 3 (u)",09:00-17:00,Ponedeljak,16.11.2026.
+Modelovanje,"Rastko Kukić","Raf 14 (MD)",10:00-13:00,Ponedeljak,16.11.2026.
+"Pouzdani računarski sistemi","Zoran Babović","Raf 1 (u)",16:00-18:00,Utorak,17.11.2026.
+"Multimedijalni projekti 1","Rastko Kukić","Raf 14 (MD), Raf 16 (MD)",10:00-13:00,Utorak,17.11.2026.
+"Administracija i održavanje sistema 1","Siniša Lale","Rg 2 (u)",09:00-15:00,Utorak,17.11.2026.
+"Administracija i održavanje sistema 1","Miodrag Kostadinović","Raf 3 (u), Raf 4 (u)",09:00-11:00,Utorak,17.11.2026.
+"Crtanje i slikanje","Mersiha Prušević-Dulić","Raf 13 (MD)",11:00-13:00,Utorak,17.11.2026.
+"Napredna matematička analiza","Milanka Gardašević-Filipović","Raf 6 (a), Raf 11 (a), Raf 20 (a), Raf 21 (a)","09:00-11:00,11:30-13:30,14:00-16:00",Utorak,17.11.2026.
+"Uvod u softversko inženjerstvo (SI)","Tatjana Sibalija","Raf 20 (a), Raf 21 (a)","16:30-18:30,19:00-21:00",Utorak,17.11.2026.
+"Testiranje softvera","Bojana Dimić-Surla","Raf 1 (u), Raf 2 (u)","09:00-11:00,11:30-13:30",Utorak,17.11.2026.
+"SQL programiranje","Snežana Popović","Raf 6 (a)",17:00-19:00,Utorak,17.11.2026.
+"Multimedijalni računarski sistemi 2","Anđela Milić","Muzicki studio",09:00-12:00,Utorak,17.11.2026.
+"Web sistemi i tehnologije","Nemanja Radosavljević","Raf 3 (u), Raf 4 (u)","12:00-14:00,14:30-16:30",Utorak,17.11.2026.
+"Kompjuterski vid (Računarski vid)","Dragana Sandić-Stanković","Raf 11 (a)",17:00-20:00,Utorak,17.11.2026.
+"Istorija umetnosti","Maja Stanković","Raf 6 (a)",12:00-13:30,Sreda,18.11.2026.
+"Sigurnost aplikacija i sistema","Miroslava Raspopović","Raf 6 (a)",09:00-11:00,Sreda,18.11.2026.
+"Programski prevodioci","Dušan Vujošević","Raf 4 (u), Raf 5 (u)",09:00-15:00,Sreda,18.11.2026.
+"Uvod u računarsku bezbednost","Petar Bojović","Raf 1 (u), Raf 2 (u)","09:00-11:00,11:30-13:30",Sreda,18.11.2026.
+"Fiziolosko računarstvo","Jelena Mladenović","Rg 2 (u)","09:00-11:00,11:30-13:30",Sreda,18.11.2026.
+"Graficki projekti","Danica Stojanović","Raf 14 (MD)",10:00-12:00,Sreda,18.11.2026.
+"Prepoznavanje govora","Mladen Stanojević","Raf 6 (a)",14:00-14:30,Sreda,18.11.2026.
+"Kvantno računarstvo","Aleksandar Radovanović","Raf 8 (a)",09:00-11:00,Sreda,18.11.2026.
+"Računarske mreže velikih sistema","Mirjana Mirković","Raf 4 (u)",16:00-19:00,Sreda,18.11.2026.
+"Etika računarske bezbednosti","Tatjana Sibalija","Raf 6 (a)",15:30-17:30,Sreda,18.11.2026.
+"Linearna algebra i analitička geometrija","Milanka Gardašević-Filipović","Raf 10 (a), Raf 11 (a), Raf 20 (a), Raf 21 (a)","09:00-11:00,11:30-13:30,14:00-16:00",Sreda,18.11.2026.
+"Veliki podaci (Obrada velike količine podataka)","Miloš Radenković","Raf 20 (a), Raf 21 (a)",16:30-17:30,Sreda,18.11.2026.
+"Veliki podaci (Obrada velike količine podataka)","Miloš Radenković","Raf 7 (u), Rg7 (u)",17:30-21:00,Sreda,18.11.2026.
+"Linearna algebra i analitička geometrija","Dragica Ranković","Raf 10 (a), Raf 11 (a), Raf 20 (a), Raf 21 (a)","09:00-11:00,11:30-13:30,14:00-16:00",Sreda,18.11.2026.
+"Održavanje i reinženjering softvera","Tatjana Sibalija","Raf 9 (a)",13:00-15:00,Sreda,18.11.2026.
+"Osnovi projektovanja","Rosana Telarović","Raf 14 (MD)",09:00-12:00,Cetvrtak,19.11.2026.
+"Algoritmi i strukture podataka (Algoritmi)","Marko Mladenović","Raf 6 (a), Raf 10 (a), Raf 11 (a), Raf 20 (a), Raf 21 (a)","09:00-12:00,12:30-15:30,16:00-19:00",Cetvrtak,19.11.2026.
+"Algoritmi i strukture podataka (Algoritmi)","Dragan Urošević","Raf 6 (a), Raf 10 (a), Raf 11 (a), Raf 20 (a), Raf 21 (a)","09:00-12:00,12:30-15:30,16:00-19:00",Cetvrtak,19.11.2026.
+"Dizajn i razvoj web strana","Snežana Popović","Raf 1 (u)",10:00-17:00,Cetvrtak,19.11.2026.
+"Šel programiranje","Nemanja Radosavljević",Nordeus,11:00-14:00,Cetvrtak,19.11.2026.
+"Virtuelizovani mrežni sistemi","Petar Bojović","Rg7 (u)",10:00-12:00,Cetvrtak,19.11.2026.
+"Film 1","Nikola Spasić","Raf 14 (MD)",15:00-18:00,Cetvrtak,19.11.2026.
+"IT servis menadžment","Dragoljub Pilipović","Raf 2 (u)",12:00-16:00,Cetvrtak,19.11.2026.
+"Poetike fotografske umetnosti","Lana Jeremić","Raf 15 (MD)",13:00-14:30,Cetvrtak,19.11.2026.
+Postprodukcija,"Nikola Spasić","Raf 14 (MD)",18:00-21:00,Cetvrtak,19.11.2026.
+"Algoritmi i strukture podataka (Algoritmi)","Dalibor Ristić","Kolarac 3","09:00-12:00,12:30-15:30,16:00-19:00",Cetvrtak,19.11.2026.
+DevOps,"Petar Prvulović","Raf 7 (u)",10:00-15:00,Cetvrtak,19.11.2026.
+"Poslovne aplikacije","Sanja Jovanović","Raf 3 (u), Raf 4 (u), Raf 5 (u)",09:00-16:00,Cetvrtak,19.11.2026.
+"Poslovne aplikacije","Ana Vukićević","Raf 3 (u), Raf 4 (u), Raf 5 (u)",09:00-16:00,Cetvrtak,19.11.2026.
+"Modelovanje i simulacija","Nevena Marić","Rg7 (u)",14:00-16:00,Cetvrtak,19.11.2026.
+"Bezbednost računarstva u oblaku","Petar Bojović","Rg 2 (u)",15:00-17:00,Cetvrtak,19.11.2026.
+"Bezbednost operativnih sistema","Slaviša Ilić","Raf 2 (u)",17:00-20:00,Cetvrtak,19.11.2026.
+"Skript jezici","Miloš Radenković","Rg 4 (u)",13:00-17:00,Cetvrtak,19.11.2026.
+"Multimedijalni informacioni sistemi","Dušan Vujošević","Raf 6 (a)",13:00-14:30,Petak,20.11.2026.
+"Organizacija računara","Bogdan Mirković","Raf 20 (a), Raf 21 (a)","09:00-12:00,12:30-15:30",Petak,20.11.2026.
+"Uvod u programiranje","Dalibor Ristić","Raf 7 (u), Rg 1 (u), Rg 2 (u), Rg 4 (u), Rg7 (u)","09:00-12:00,12:30-15:30",Petak,20.11.2026.
+"Uvod u programiranje","Dalibor Ristić","Raf 1 (u), Raf 2 (u), Raf 3 (u), Raf 4 (u), Raf 5 (u)","09:00-12:00,12:30-15:30,16:00-19:00",Petak,20.11.2026.
+"Uvod u programiranje","Marko Mladenović","Raf 7 (u), Rg 1 (u), Rg 2 (u), Rg 4 (u), Rg7 (u)","09:00-12:00,12:30-15:30",Petak,20.11.2026.
+"Uvod u programiranje","Marko Mladenović","Raf 1 (u), Raf 2 (u), Raf 3 (u), Raf 4 (u), Raf 5 (u)","09:00-12:00,12:30-15:30,16:00-19:00",Petak,20.11.2026.
+"Uvod u programiranje","Dragan Urošević","Raf 7 (u), Rg 1 (u), Rg 2 (u), Rg 4 (u), Rg7 (u)","09:00-12:00,12:30-15:30",Petak,20.11.2026.
+"Uvod u programiranje","Dragan Urošević","Raf 1 (u), Raf 2 (u), Raf 3 (u), Raf 4 (u), Raf 5 (u)","09:00-12:00,12:30-15:30,16:00-19:00",Petak,20.11.2026.
+"Osnovi nauke o podacima","Tatjana Sibalija","Raf 11 (a)",09:00-11:00,Petak,20.11.2026.
+"Geometrijski algoritmi","Dragan Urošević","Raf 9 (a)",16:00-19:00,Petak,20.11.2026.
+"Sistemi u realnom vremenu","Verislav Đukić","Raf 6 (a)",16:00-17:00,Petak,20.11.2026.
+"Napredne baze podataka (Baze podataka)","Zoran Babović","Raf 7 (u), Rg 1 (u), Rg 2 (u), Rg 4 (u), Rg7 (u)",17:00-20:00,Petak,20.11.2026.
+"Osnovi animacije","Milan Đurić","Raf 14 (MD), Raf 16 (MD)",11:00-14:00,Petak,20.11.2026.
+"Uvod u robotiku (Robotika)","Jelena Mladenović","Raf 7 (u), Rg 4 (u), Rg7 (u)",11:00-13:00,Subota,21.11.2026.
+"Uvod u muzicku produkciju","Ivana Medić","Raf 21 (a)",12:00-15:00,Subota,21.11.2026.
+"Upravljanje informacijama","Miloš Radenković","Raf 2 (u)",09:00-13:00,Subota,21.11.2026.
+"Računarska grafika","Mladen Zekić","Raf 1 (u)",09:00-13:00,Subota,21.11.2026.
+"Primenjena veštačka inteligencija","Jelena Vasiljević","Raf 4 (u), Raf 5 (u)","09:00-11:00,11:30-13:30",Subota,21.11.2026.
+"Duboko učenje","Nemanja Ilić","Raf 20 (a), Raf 21 (a)",09:00-11:00,Subota,21.11.2026.
+"Uvod u 3D animaciju","Goran Rubil","Raf 14 (MD)",13:00-16:00,Subota,21.11.2026.
+"Napredno WEB programiranje","Marija Katić","Rg 1 (u)",09:00-20:00,Subota,21.11.2026.
+"Data centar infrastruktura","Sava Cavoski","Raf 6 (a)",09:00-13:00,Subota,21.11.2026.
+"Uvod u softversko inženjerstvo (IT)","Marko Mladenović","Rg 2 (u), Rg 4 (u)",09:00-10:00,Subota,21.11.2026.
+"Razvoj multiplatformskih aplikacija","Nikola Paunović","Rg 2 (u)",09:00-17:00,Nedelja,22.11.2026.
+"Bežične i mobilne komunikacije","Dragan Golubović","Raf 6 (a), Raf 10 (a), Raf 11 (a)",09:00-12:00,Nedelja,22.11.2026.
+"Linearna algebra i analitička geometrija","Jelena Jovanović","Raf 20 (a), Raf 21 (a)","09:00-11:00,11:30-13:30",Nedelja,22.11.2026.
+"Dizajn softvera","Dalibor Ristić","Rg 4 (u)",09:00-17:00,Nedelja,22.11.2026.
+"Dizajn softvera","Marija Katić","Raf 3 (u), Raf 4 (u)",09:00-12:00,Nedelja,22.11.2026.
+"Praktikum iz arhitekture računara i operativnih sistema","Siniša Lale","Raf 6 (a)","13:00-14:00,14:30-15:30",Nedelja,22.11.2026.
+"Napredne baze podataka (Baze podataka)","Zoran Babović","Raf 7 (u), Rg7 (u)","09:00-12:00,12:30-15:30",Nedelja,22.11.2026.
+"Napredne baze podataka (Baze podataka)","Zoran Babović","Raf 1 (u)",12:30-15:30,Nedelja,22.11.2026.
+"Projektovanje računarskih sistema (Projektovanje računarskih mreža)","Mirjana Mirković","Raf 5 (u)",12:30-15:30,Nedelja,22.11.2026.
+"Uvod u pronalazenje informacija","Jelena Mladenović","Raf 1 (u), Raf 2 (u)",09:00-11:00,Nedelja,22.11.2026.
+"Softverske komponente","Bojana Dimić-Surla","Rg 1 (u)",09:00-13:00,Nedelja,22.11.2026.

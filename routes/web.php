@@ -7,6 +7,7 @@ use App\Http\Controllers\RasporedNastavnikaController;
 use App\Http\Controllers\RasporedUcioniceController;
 use App\Http\Controllers\RasporediController;
 use App\Http\Controllers\Admin\UserController as AdminUserController;
+use App\Http\Controllers\Admin\NaCekanjuController;
 
 
 
@@ -14,7 +15,9 @@ Route::view('/proba-kalendar', 'proba-kalendar');
 
 Route::middleware('auth')->group(function () {
     Route::get('/', function () {
-        return redirect()->route('raspored.kalendar');
+        return auth()->user()->jeAdmin()
+            ? redirect()->route('admin.na-cekanju')
+            : redirect()->route('raspored.kalendar');
     })->name('home');
 
     Route::get('/raspored', [RasporedController::class, 'kalendar'])->name('raspored.kalendar');
@@ -38,6 +41,7 @@ Route::middleware(['auth', 'admin'])->group(function () {
         ->parameters(['rasporedi' => 'raspored']);
 
     Route::prefix('admin')->name('admin.')->group(function () {
+        Route::get('na-cekanju', [NaCekanjuController::class, 'index'])->name('na-cekanju');
         Route::resource('user', AdminUserController::class);
     });
 });

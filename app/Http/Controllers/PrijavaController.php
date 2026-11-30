@@ -35,7 +35,7 @@ class PrijavaController extends Controller
 
         $request->session()->regenerate();
 
-        return redirect()->route('raspored.kalendar');
+        return redirect()->route('home');
     }
 
     /**

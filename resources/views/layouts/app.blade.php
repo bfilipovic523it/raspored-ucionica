@@ -14,7 +14,11 @@
         <nav class="navbar navbar-dark bg-primary mb-3">
             <div class="container-fluid">
                 <div class="d-flex gap-3 me-auto">
-                    <a class="nav-link text-white" href="{{ route('home') }}">Dnevni raspored učionica</a>
+                    @if (auth()->user()->jeAdmin())
+                        <a class="nav-link text-white" href="{{ route('admin.na-cekanju') }}">Na čekanju</a>
+                    @endif
+
+                    <a class="nav-link text-white" href="{{ route('raspored.kalendar') }}">Dnevni raspored učionica</a>
                     <a class="nav-link text-white" href="{{ route('raspored.ucionica') }}">Nedeljni raspored učionica</a>
                     <a class="nav-link text-white" href="{{ route('raspored.nastavnik') }}">Dnevni raspored nastavnika</a>
                     <a class="nav-link text-white" href="{{ route('raspored.nastavnik.nedelja') }}">Nedeljni raspored nastavnika</a>

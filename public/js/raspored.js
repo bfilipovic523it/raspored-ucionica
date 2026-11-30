@@ -78,10 +78,12 @@ function prikaziDetaljeTermina(termin, naziviUcionica, naIzmenu) {
     posleIzmene = naIzmenu;
     document.getElementById('detalji-greska').classList.add('d-none');
 
-    const dugmeSvePojave = document.getElementById('dugme-sve-pojave');
-    if (dugmeSvePojave) {
-        dugmeSvePojave.classList.add('d-none');
-        ucitajBrojPojava(termin.id, dugmeSvePojave);
+    const dugmadSerije = document.querySelectorAll('#popup-detalji .samo-serija');
+    if (dugmadSerije.length) {
+        dugmadSerije.forEach(function (dugme) {
+            dugme.classList.add('d-none');
+        });
+        ucitajBrojPojava(termin.id);
     }
 
     document.getElementById('detalji-naziv').textContent = termin.naziv;
@@ -118,7 +120,7 @@ document.addEventListener('click', async function (dogadjaj) {
     zavrsiIzmenu(odgovor);
 });
 
-async function ucitajBrojPojava(terminId, dugme) {
+async function ucitajBrojPojava(terminId) {
     const popup = document.getElementById('popup-detalji');
     const odgovor = await fetch(popup.dataset.urlTermini + '/' + terminId + '/pojave', {
         headers: { 'Accept': 'application/json' },
@@ -130,9 +132,18 @@ async function ucitajBrojPojava(terminId, dugme) {
     const podaci = await odgovor.json();
 
     if (prikazaniTermin && prikazaniTermin.id === terminId && podaci.broj > 1) {
-        document.getElementById('broj-pojava').textContent = podaci.broj;
-        dugme.classList.remove('d-none');
+        document.querySelectorAll('#popup-detalji .broj-pojava').forEach(function (broj) {
+            broj.textContent = podaci.broj;
+        });
+        document.querySelectorAll('#popup-detalji .samo-serija').forEach(function (dugme) {
+            dugme.classList.remove('d-none');
+        });
     }
+}
+
+function datumZaPrikaz(datum) {
+    const [godina, mesec, dan] = datum.split('-');
+    return dan + '.' + mesec + '.' + godina + '.';
 }
 
 document.addEventListener('click', async function (dogadjaj) {
@@ -141,12 +152,11 @@ document.addEventListener('click', async function (dogadjaj) {
         return;
     }
 
-    const svePojave = dugme.dataset.brisanje === 'sve';
-    const [godina, mesec, dan] = prikazaniTermin.datum.split('-');
-    const pitanje = svePojave
-        ? 'Trajno obrisati svih ' + document.getElementById('broj-pojava').textContent + ' pojava termina „'
-            + prikazaniTermin.naziv + '“ (' + prikazaniTermin.vreme_pocetka + '–' + prikazaniTermin.vreme_kraja + ')?'
-        : 'Trajno obrisati termin „' + prikazaniTermin.naziv + '“ (' + dan + '.' + mesec + '.' + godina + '.)?';
+    const iSledeci = dugme.dataset.brisanje === 'sledeci';
+    const pitanje = iSledeci
+        ? 'Trajno obrisati termin „' + prikazaniTermin.naziv + '“ od ' + datumZaPrikaz(prikazaniTermin.datum)
+            + ' i sve sledeće u seriji (ukupno ' + dugme.querySelector('.broj-pojava').textContent + ')?'
+        : 'Trajno obrisati termin „' + prikazaniTermin.naziv + '“ (' + datumZaPrikaz(prikazaniTermin.datum) + ')?';
 
     if (!confirm(pitanje)) {
         return;
@@ -155,7 +165,7 @@ document.addEventListener('click', async function (dogadjaj) {
     const popup = document.getElementById('popup-detalji');
     document.getElementById('detalji-greska').classList.add('d-none');
 
-    const odgovor = await fetch(popup.dataset.urlTermini + '/' + prikazaniTermin.id + (svePojave ? '?sve_pojave=1' : ''), {
+    const odgovor = await fetch(popup.dataset.urlTermini + '/' + prikazaniTermin.id + (iSledeci ? '?i_sledeci=1' : ''), {
         method: 'DELETE',
         headers: {
             'Accept': 'application/json',
@@ -166,6 +176,14 @@ document.addEventListener('click', async function (dogadjaj) {
     zavrsiIzmenu(odgovor);
 });
 
+async function porukaGreske(odgovor) {
+    const podaci = await odgovor.json();
+    if (podaci.errors) {
+        return Object.values(podaci.errors).flat().join(' ');
+    }
+    return podaci.message || 'Greška: ' + odgovor.status;
+}
+
 async function zavrsiIzmenu(odgovor) {
     const popup = document.getElementById('popup-detalji');
 
@@ -175,12 +193,84 @@ async function zavrsiIzmenu(odgovor) {
             posleIzmene();
         }
     } else {
-        const podaci = await odgovor.json();
         const greska = document.getElementById('detalji-greska');
-        greska.textContent = podaci.message || 'Greška: ' + odgovor.status;
+        greska.textContent = await porukaGreske(odgovor);
         greska.classList.remove('d-none');
     }
 }
+
+let izmenaISledeci = false;
+
+document.addEventListener('click', function (dogadjaj) {
+    const dugme = dogadjaj.target.closest('#popup-detalji [data-izmena]');
+    if (!dugme) {
+        return;
+    }
+
+    izmenaISledeci = dugme.dataset.izmena === 'sledeci';
+
+    document.getElementById('izmena-naslov').textContent = izmenaISledeci
+        ? 'Izmena termina od ' + datumZaPrikaz(prikazaniTermin.datum) + ' i sledećih (ukupno '
+            + dugme.querySelector('.broj-pojava').textContent + ')'
+        : 'Izmena termina ' + datumZaPrikaz(prikazaniTermin.datum);
+
+    document.getElementById('izmena-naziv').value = prikazaniTermin.naziv;
+    document.getElementById('izmena-ucionica').value = prikazaniTermin.ucionica_id;
+    document.getElementById('izmena-datum').value = prikazaniTermin.datum;
+    document.getElementById('izmena-pocetak').value = prikazaniTermin.vreme_pocetka;
+    document.getElementById('izmena-kraj').value = prikazaniTermin.vreme_kraja;
+    document.getElementById('izmena-opis').value = prikazaniTermin.opis || '';
+    document.getElementById('izmena-polje-datum').classList.toggle('d-none', izmenaISledeci);
+    document.getElementById('izmena-datum').required = !izmenaISledeci;
+    document.getElementById('izmena-greska').classList.add('d-none');
+
+    bootstrap.Modal.getInstance(document.getElementById('popup-detalji')).hide();
+    bootstrap.Modal.getOrCreateInstance(document.getElementById('popup-izmena')).show();
+});
+
+document.addEventListener('submit', async function (dogadjaj) {
+    if (dogadjaj.target.id !== 'forma-izmena') {
+        return;
+    }
+    dogadjaj.preventDefault();
+
+    const greska = document.getElementById('izmena-greska');
+    greska.classList.add('d-none');
+
+    const podaci = {
+        naziv: document.getElementById('izmena-naziv').value,
+        ucionica_id: document.getElementById('izmena-ucionica').value,
+        vreme_pocetka: document.getElementById('izmena-pocetak').value,
+        vreme_kraja: document.getElementById('izmena-kraj').value,
+        opis: document.getElementById('izmena-opis').value,
+    };
+    if (izmenaISledeci) {
+        podaci.i_sledeci = true;
+    } else {
+        podaci.datum = document.getElementById('izmena-datum').value;
+    }
+
+    const popup = document.getElementById('popup-detalji');
+    const odgovor = await fetch(popup.dataset.urlTermini + '/' + prikazaniTermin.id, {
+        method: 'PUT',
+        headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json',
+            'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content,
+        },
+        body: JSON.stringify(podaci),
+    });
+
+    if (odgovor.ok) {
+        bootstrap.Modal.getInstance(document.getElementById('popup-izmena')).hide();
+        if (posleIzmene) {
+            posleIzmene();
+        }
+    } else {
+        greska.textContent = await porukaGreske(odgovor);
+        greska.classList.remove('d-none');
+    }
+});
 
 function napraviIzborDatuma(elementId, naIzbor) {
     const danas = danasnjiDatum();

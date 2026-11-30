@@ -100,6 +100,7 @@ class UvozRasporedaNastave extends UvozRasporeda
                 $termini[] = [
                     'ucionica_id' => $ucionice[$nazivUcionice],
                     'user_id' => $profesorId,
+                    'serija' => $brojReda,
                     'nastavnici' => [$profesorId],
                     'naziv' => trim($red['Predmet']),
                     'opis' => trim($red['Grupe']) ?: null,

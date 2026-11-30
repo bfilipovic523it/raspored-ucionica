@@ -27,6 +27,7 @@ class Termin extends Model
         'ucionica_id',
         'user_id',
         'raspored_id',
+        'serija',
         'created_by',
         'updated_by',
         'naziv',
@@ -49,6 +50,7 @@ class Termin extends Model
             'ucionica_id' => 'integer',
             'user_id' => 'integer',
             'raspored_id' => 'integer',
+            'serija' => 'integer',
             'created_by' => 'integer',
             'updated_by' => 'integer',
             'datum' => 'date',
@@ -75,17 +77,15 @@ class Termin extends Model
         return $this->belongsToMany(User::class);
     }
 
-    public function scopeIsteSerije($upit, Termin $termin)
+    public function scopeOvajISledeci($upit, Termin $termin)
     {
-        $upit->where('ucionica_id', $termin->ucionica_id)
-            ->where('vreme_pocetka', $termin->vreme_pocetka)
-            ->where('vreme_kraja', $termin->vreme_kraja)
-            ->where('naziv', $termin->naziv)
-            ->whereRaw('DAYOFWEEK(datum) = ?', [$termin->datum->dayOfWeek + 1]);
+        if ($termin->serija === null) {
+            return $upit->whereKey($termin->id);
+        }
 
-        return $termin->raspored_id === null
-            ? $upit->whereNull('raspored_id')
-            : $upit->where('raspored_id', $termin->raspored_id);
+        return $upit->where('raspored_id', $termin->raspored_id)
+            ->where('serija', $termin->serija)
+            ->where('datum', '>=', $termin->datum->format('Y-m-d'));
     }
 
     public function scopeNastavnika($upit, int $nastavnikId)

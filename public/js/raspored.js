@@ -68,15 +68,21 @@ const naziviStatusa = {
     odbijen: 'odbijen',
 };
 
-let prikazaniTerminId = null;
-let posleIzmeneStatusa = null;
+let prikazaniTermin = null;
+let posleIzmene = null;
 
-function prikaziDetaljeTermina(termin, naziviUcionica, posleIzmene) {
+function prikaziDetaljeTermina(termin, naziviUcionica, naIzmenu) {
     const [godina, mesec, dan] = termin.datum.split('-');
 
-    prikazaniTerminId = termin.id;
-    posleIzmeneStatusa = posleIzmene;
+    prikazaniTermin = termin;
+    posleIzmene = naIzmenu;
     document.getElementById('detalji-greska').classList.add('d-none');
+
+    const dugmeSvePojave = document.getElementById('dugme-sve-pojave');
+    if (dugmeSvePojave) {
+        dugmeSvePojave.classList.add('d-none');
+        ucitajBrojPojava(termin.id, dugmeSvePojave);
+    }
 
     document.getElementById('detalji-naziv').textContent = termin.naziv;
     document.getElementById('detalji-ucionica').textContent = naziviUcionica[termin.ucionica_id];
@@ -99,7 +105,7 @@ document.addEventListener('click', async function (dogadjaj) {
     const greska = document.getElementById('detalji-greska');
     greska.classList.add('d-none');
 
-    const odgovor = await fetch(popup.dataset.urlTermini + '/' + prikazaniTerminId + '/status', {
+    const odgovor = await fetch(popup.dataset.urlTermini + '/' + prikazaniTermin.id + '/status', {
         method: 'PATCH',
         headers: {
             'Content-Type': 'application/json',
@@ -109,17 +115,72 @@ document.addEventListener('click', async function (dogadjaj) {
         body: JSON.stringify({ status: dugme.dataset.status }),
     });
 
+    zavrsiIzmenu(odgovor);
+});
+
+async function ucitajBrojPojava(terminId, dugme) {
+    const popup = document.getElementById('popup-detalji');
+    const odgovor = await fetch(popup.dataset.urlTermini + '/' + terminId + '/pojave', {
+        headers: { 'Accept': 'application/json' },
+    });
+    if (!odgovor.ok) {
+        return;
+    }
+
+    const podaci = await odgovor.json();
+
+    if (prikazaniTermin && prikazaniTermin.id === terminId && podaci.broj > 1) {
+        document.getElementById('broj-pojava').textContent = podaci.broj;
+        dugme.classList.remove('d-none');
+    }
+}
+
+document.addEventListener('click', async function (dogadjaj) {
+    const dugme = dogadjaj.target.closest('#popup-detalji [data-brisanje]');
+    if (!dugme) {
+        return;
+    }
+
+    const svePojave = dugme.dataset.brisanje === 'sve';
+    const [godina, mesec, dan] = prikazaniTermin.datum.split('-');
+    const pitanje = svePojave
+        ? 'Trajno obrisati svih ' + document.getElementById('broj-pojava').textContent + ' pojava termina „'
+            + prikazaniTermin.naziv + '“ (' + prikazaniTermin.vreme_pocetka + '–' + prikazaniTermin.vreme_kraja + ')?'
+        : 'Trajno obrisati termin „' + prikazaniTermin.naziv + '“ (' + dan + '.' + mesec + '.' + godina + '.)?';
+
+    if (!confirm(pitanje)) {
+        return;
+    }
+
+    const popup = document.getElementById('popup-detalji');
+    document.getElementById('detalji-greska').classList.add('d-none');
+
+    const odgovor = await fetch(popup.dataset.urlTermini + '/' + prikazaniTermin.id + (svePojave ? '?sve_pojave=1' : ''), {
+        method: 'DELETE',
+        headers: {
+            'Accept': 'application/json',
+            'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content,
+        },
+    });
+
+    zavrsiIzmenu(odgovor);
+});
+
+async function zavrsiIzmenu(odgovor) {
+    const popup = document.getElementById('popup-detalji');
+
     if (odgovor.ok) {
         bootstrap.Modal.getInstance(popup).hide();
-        if (posleIzmeneStatusa) {
-            posleIzmeneStatusa();
+        if (posleIzmene) {
+            posleIzmene();
         }
     } else {
         const podaci = await odgovor.json();
-        greska.textContent = podaci.message;
+        const greska = document.getElementById('detalji-greska');
+        greska.textContent = podaci.message || 'Greška: ' + odgovor.status;
         greska.classList.remove('d-none');
     }
-});
+}
 
 function napraviIzborDatuma(elementId, naIzbor) {
     const danas = danasnjiDatum();

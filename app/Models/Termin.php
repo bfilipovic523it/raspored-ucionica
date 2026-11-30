@@ -75,6 +75,19 @@ class Termin extends Model
         return $this->belongsToMany(User::class);
     }
 
+    public function scopeIsteSerije($upit, Termin $termin)
+    {
+        $upit->where('ucionica_id', $termin->ucionica_id)
+            ->where('vreme_pocetka', $termin->vreme_pocetka)
+            ->where('vreme_kraja', $termin->vreme_kraja)
+            ->where('naziv', $termin->naziv)
+            ->whereRaw('DAYOFWEEK(datum) = ?', [$termin->datum->dayOfWeek + 1]);
+
+        return $termin->raspored_id === null
+            ? $upit->whereNull('raspored_id')
+            : $upit->where('raspored_id', $termin->raspored_id);
+    }
+
     public function scopeNastavnika($upit, int $nastavnikId)
     {
         return $upit->whereHas('nastavnici', function ($q) use ($nastavnikId) {

@@ -28,12 +28,21 @@
                     <dd class="col-8 mb-0" id="detalji-opis"></dd>
                 </dl>
             </div>
-            <div class="modal-footer">
+            <div class="modal-footer {{ auth()->user()->jeAdmin() ? 'flex-column align-items-stretch' : '' }}">
                 @if (auth()->user()->jeAdmin())
-                    <span class="me-auto text-muted small">Promeni status:</span>
-                    <button type="button" class="btn btn-success btn-sm" data-status="potvrdjen">Potvrdi</button>
-                    <button type="button" class="btn btn-secondary btn-sm" data-status="odbijen">Odbij</button>
-                    <button type="button" class="btn btn-warning btn-sm" data-status="ceka">Na čekanju</button>
+                    <div class="d-flex align-items-center gap-2">
+                        <span class="me-auto text-muted small">Promeni status:</span>
+                        <button type="button" class="btn btn-success btn-sm" data-status="potvrdjen">Potvrdi</button>
+                        <button type="button" class="btn btn-secondary btn-sm" data-status="odbijen">Odbij</button>
+                        <button type="button" class="btn btn-warning btn-sm" data-status="ceka">Na čekanju</button>
+                    </div>
+                    <div class="d-flex align-items-center gap-2">
+                        <span class="me-auto text-muted small">Brisanje:</span>
+                        <button type="button" class="btn btn-outline-danger btn-sm" data-brisanje="jedan">Obriši termin</button>
+                        <button type="button" class="btn btn-danger btn-sm d-none" data-brisanje="sve" id="dugme-sve-pojave">
+                            Obriši sve pojave (<span id="broj-pojava"></span>)
+                        </button>
+                    </div>
                 @else
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Zatvori</button>
                 @endif

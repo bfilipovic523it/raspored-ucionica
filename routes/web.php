@@ -40,6 +40,9 @@ Route::middleware(['auth', 'admin'])->group(function () {
         ->only(['index', 'create', 'store', 'destroy'])
         ->parameters(['rasporedi' => 'raspored']);
 
+    Route::get('/raspored/termini/{termin}/pojave', [RasporedController::class, 'brojPojava'])->name('raspored.pojave');
+    Route::delete('/raspored/termini/{termin}', [RasporedController::class, 'obrisi'])->name('raspored.obrisi');
+
     Route::prefix('admin')->name('admin.')->group(function () {
         Route::get('na-cekanju', [NaCekanjuController::class, 'index'])->name('na-cekanju');
         Route::resource('user', AdminUserController::class);

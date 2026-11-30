@@ -122,4 +122,20 @@ class RasporedController extends Controller
         });
     }
 
+    public function brojPojava(Termin $termin)
+    {
+        return response()->json(['broj' => Termin::isteSerije($termin)->count()]);
+    }
+
+    public function obrisi(Request $request, Termin $termin)
+    {
+        if ($request->boolean('sve_pojave')) {
+            $obrisano = Termin::isteSerije($termin)->delete();
+        } else {
+            $termin->delete();
+            $obrisano = 1;
+        }
+
+        return response()->json(['obrisano' => $obrisano]);
+    }
 }

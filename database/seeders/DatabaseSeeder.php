@@ -11,7 +11,7 @@ class DatabaseSeeder extends Seeder
         $this->call([
             UcionicaSeeder::class,
             UserSeeder::class,
-            ProbniPodaciSeeder::class,
+            AdminSeeder::class,
         ]);
     }
 }

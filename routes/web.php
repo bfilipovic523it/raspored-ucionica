@@ -3,15 +3,12 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\RasporedController;
 use App\Http\Controllers\PrijavaController;
+use App\Http\Controllers\GooglePrijavaController;
 use App\Http\Controllers\RasporedNastavnikaController;
 use App\Http\Controllers\RasporedUcioniceController;
 use App\Http\Controllers\RasporediController;
 use App\Http\Controllers\Admin\UserController as AdminUserController;
 use App\Http\Controllers\Admin\NaCekanjuController;
-
-
-
-Route::view('/proba-kalendar', 'proba-kalendar');
 
 Route::middleware('auth')->group(function () {
     Route::get('/', function () {
@@ -51,6 +48,7 @@ Route::middleware(['auth', 'admin'])->group(function () {
 });
 
 Route::get('/login', [PrijavaController::class, 'forma'])->name('login');
-Route::post('/login', [PrijavaController::class, 'prijavi']);
+Route::get('/auth/google', [GooglePrijavaController::class, 'preusmeri'])->name('auth.google');
+Route::get('/auth/google/callback', [GooglePrijavaController::class, 'povratak'])->name('auth.google.callback');
 Route::post('/logout', [PrijavaController::class, 'odjava'])->name('logout');
 
